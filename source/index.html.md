@@ -182,7 +182,7 @@ define in `config.json`:
 
 To change network configuration and enable/disable DHCP use commands (NB! remember, this should be used only if one id is defined in `config.json`):
 
-`http://OLDipaddress:port/setethernetconfig?dhcp=true&ip=NEWipaddress&netmask=NEWnetmaskip&gateway=NEWgatewayip&dns=NEWdnsip` 
+`http://OLDipaddress:port/setethernetconfig?dhcp=false&ip=NEWipaddress&netmask=NEWnetmaskip&gateway=NEWgatewayip&dns=NEWdnsip` 
 
 to check status:
 
