@@ -750,15 +750,13 @@ Network parameters management is not currently supported over API for Box MediaP
 
 <p><code>“interval“</code>    -&gt; time interval in seconds between polling data from source </p>
 
-<p>Polled source file content must follow the GET command structure:
-<code>json
-        {
-        &quot;id&quot;: &quot;GATE_OUT2&quot;,
-        &quot;layout&quot;: &quot;vehicle&quot;,
-        &quot;numberplate&quot;: &quot;123ABC&quot;
-        }
-</code></p>
-
+<p>Polled source file content must follow the GET command structure:</p>
+<pre class="highlight json tab-json"><code><span class="w">        </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GATE_OUT2"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vehicle"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"numberplate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"123ABC"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+</span></code></pre>
 <aside class="notice">
 There are custom pollerMappers available for certain APIs and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.
 </aside>
