@@ -457,6 +457,7 @@ Pollers are specific tasks to retreive commands from external location after def
 
 
 Polled source file content must follow the GET command structure:
+
 ```json
 		{
 		"id": "GATE_OUT2",
