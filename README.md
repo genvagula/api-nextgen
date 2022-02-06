@@ -58,5 +58,5 @@ git push
 
 # Links
 [editing Slate markdown](https://github.com/lord/slate/wiki/Markdown-Syntax) 
-[how to publish your docs](https://github.com/lord/slate/wiki/Deploying-Slate).
+[how to publish your docs](https://github.com/lord/slate/wiki/Deploying-Slate)
 
