@@ -57,7 +57,7 @@ git push
 **If all is good, then delete api-nextgen folder**
 
 # Links
-[editing Slate markdown](https://github.com/lord/slate/wiki/Markdown-Syntax)   
+[Editing Slate markdown](https://github.com/lord/slate/wiki/Markdown-Syntax)   
 
-[how to publish your docs](https://github.com/lord/slate/wiki/Deploying-Slate)
+[How to publish your docs](https://github.com/lord/slate/wiki/Deploying-Slate)
 
