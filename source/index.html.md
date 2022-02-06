@@ -456,12 +456,13 @@ Pollers are specific tasks to retreive commands from external location after def
 
 
 ```json
-		{
-		"id": "GATE_OUT2",
-		"layout": "vehicle",
-		"numberplate": "123ABC"
-		}
+{
+"id": "GATE_OUT2",
+"layout": "vehicle",
+"numberplate": "123ABC"
+}
 ```
+
 Polled source file content must follow the GET command structure:
 
 ## Custom Poller Mappers
