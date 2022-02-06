@@ -366,9 +366,9 @@
 <h2 id='ampronled-nextgen-software'>AmpronLED NextGen software</h2>
 <p>AmpronLED NextGen software is designed to control, manage and monitor Ampron LED and LCD displays. Our LED and LCD displays hardware and AmpronLED NextGen software together combine the solution that we define as Smart Display System.</p>
 
-<p>Current API page defines the ways of configuring and communicating with the software. The general approach, method, syntax and semantics are described in the following chapters.</p>
+<p>The current API page defines the ways of configuring and communicating with the software. The general approach, method, syntax and semantics are described in the following chapters.</p>
 
-<p>The communication protocol is defined to a level of technical detail which should assure a clear understanding of how to control, monitor and manage the software and displays.</p>
+<p>The communication protocol is defined to a level of technical detail that should assure a clear understanding of how to control, monitor and manage the software and displays.</p>
 
 <p>Following is structured in a way that on the left side you will see descriptions and on the right side are the examples to include to configurations files.</p>
 <h1 id='communication-protocol'>Communication Protocol</h1>
@@ -399,7 +399,7 @@
 
 <p><em>Note: as for generalization purposes, only Ampron standard software with its communication format, syntax and semantics are described.</em></p>
 
-<p><strong>SLDS Display Units</strong> are the visualization units (LED, LCD/TFT or VMS displays) which provide the visual results of communication between Third Party Communication Module and AmpronLED NextGen software.</p>
+<p><strong>SLDS Display Units</strong> are the visualization units (LED, LCD/TFT or VMS displays) that provide the visual results of communication between Third Party Communication Module and AmpronLED NextGen software.</p>
 
 <p><strong>Communication Network</strong> is considered to include all equipment and measures between TPCM and SLDS Display Units.</p>
 
@@ -457,19 +457,19 @@
 
 <p>Please see the next chapter for details</p>
 <h2 id='variables-and-requests'>Variables and Requests</h2><h3 id='displays-id'>Displays (id)</h3>
-<p>id is the identifier of the virtual display within the physical display which can be controlled separately of other virtual displays (id-s) in the same configuration file. Every physical display can have multiple number of virtual displays in it. Virtual displays are allowed to overlap, however it is much more difficult to keep track on their status in this case. </p>
+<p>id is the identifier of the virtual display within the physical display which can be controlled separately from other virtual displays (id-s) in the same configuration file. Every physical display can have a multiple numbers of virtual displays in it. Virtual displays are allowed to overlap, however, it is much more difficult to keep track of their status in this case. </p>
 
-<p>Note that first defined id is considered to be MAIN display and other control specific parameters(eg.brightness) must be defined there.</p>
+<p>Note that the first defined id is considered to be MAIN display and other control specific parameters(eg. brightness) must be defined there.</p>
 
 <p>From the communications point of view, only one id can be defined in a single GET request.</p>
 
-<p>id-s are defined in <code>config.json</code> file, inside the block named “id”.</p>
+<p>id-s are defined in the <code>config.json</code> file, inside the block named “id”.</p>
 
 <p><code>GET http://ipaddress:port/mlds?id=GATE_2&amp;layout=vehiclenumber&amp;nameZ=valueZ</code></p>
 <h3 id='layouts'>Layouts</h3>
 <p>Layouts are configurable views of LED/LCD displays. There can be multiple layouts for every single display (id). However, from the communications point of view, only one layout can be defined in a single GET request.</p>
 
-<p>Layouts are defined in <code>config.json</code> file, inside the block named “layout”.</p>
+<p>Layouts are defined in the <code>config.json</code> file, inside the block named “layout”.</p>
 
 <p><code>GET http://ipaddress:port/mlds?id=GATE_2&amp;layout=vehiclenumber&amp;nameZ=valueZ</code></p>
 <h2 id='areadata'>AreaData</h2>
@@ -478,12 +478,12 @@ If there are no pairs or fewer pairs than defined in Area configuration, the req
 
 <p><code>GET http://ipaddress:port/mlds?id=GATE_2&amp;layout=vehiclenumber&amp;kiosk=21&amp;plate=123ABC</code></p>
 
-<p>Areas are allowed to overlap for specific applications and text areas can have transparent backgrounds, however it is more difficult to keep track on the visual side if areas are overlapped</p>
+<p>Areas are allowed to overlap for specific applications and text areas can have transparent backgrounds, however, it is more difficult to keep track on the visual side if areas are overlapped</p>
 <h2 id='status-responses'>Status Responses</h2><h3 id='command-status'>Command Status</h3>
 <p>AmpronLED NextGen software confirms synchronously with &quot;command received&quot; if the HTTP GET request is received and does not contain forbidden elements. It does not always mean that something is visualized or changed on the screen.
-Faults in layout, area or params values are reported synchronously and request is disregarded.</p>
+Faults in layout, area or params values are reported synchronously and the request is disregarded.</p>
 
-<p>AmpronLED NextGen software saves the last control message for every id and visualizes them with timestamp at:</p>
+<p>AmpronLED NextGen software saves the last control message for every id and visualizes them with the timestamp at:</p>
 
 <p><code>http://ipaddress:port/info</code></p>
 <h3 id='configuration-status'>Configuration Status</h3>
@@ -497,7 +497,7 @@ Faults in layout, area or params values are reported synchronously and request i
 
 <p>NOTE: this feature is not supported for Box MediaPlayers</p>
 <h2 id='addressing'>Addressing</h2>
-<p>There can be 1 SLDS unit operated by one AmpronLED NextGen instance, however multiple id-s can be present in <code>config.json</code>:</p>
+<p>There can be 1 SLDS unit operated by one AmpronLED NextGen instance, however, multiple id-s can be present in <code>config.json</code>:</p>
 
 <p>MLDS unit identifier -&gt; variable nameX is “id”, value is string max 255 chars</p>
 
@@ -508,22 +508,22 @@ See <a href='https://en.wikipedia.org/wiki/Percent-encoding' target="_blank">Wik
 <h1 id='configuration'>Configuration</h1><h2 id='main'>Main</h2>
 <p>The main configuration is set in a <code>config.json</code> file. Other configuration items are defined in various files and are linked to the main file according to specific needs using referencing.</p>
 <h2 id='uploading-configuration'>Uploading configuration</h2>
-<p>OPTION 1: SSH
-(a)Log in over SSH with your credentials into the SLDS and modify configuration file directly.
-(b)Save configurations file
-(c) give command: </p>
+<p><strong>OPTION 1: SSS</strong>
+- Log in over SSH with your credentials into the SLDS and modify the configuration file directly.<br>
+- Save configurations file. 
+- give the command: </p>
 
 <p><code>http://ipaddress:port/reload_config</code></p>
 
-<p>OPTION 2: HTTP GET
-(a) Download current configuration file from: <code>http://ipaddress:port/load_config</code> , edit it and save. 
-(b) After changes to configuration, configuration files must be zipped and made available to be reached at desired URL.  </p>
+<p><strong>OPTION 2: HTTP GET</strong>
+- Download the current configuration file from: <code>http://ipaddress:port/load_config</code>, edit it and save. 
+- After changes to the configuration, configuration files must be zipped and made available to be reached at desired URL.  </p>
 
-<p>To load configuration files to SLDS, relevant HTTP GET command must be given:</p>
+<p>To load configuration files to SLDS, a relevant HTTP GET command must be given:</p>
 
 <p><code>http://ipaddress:port/load_config?url=http://URL/conf.zip</code></p>
 <h2 id='activation-of-new-configuration'>Activation of new configuration</h2>
-<p>Configuration is checked every 3000 seconds and activated automatically, to force check earlier use HTTP GET command:</p>
+<p>Configuration is checked every 3000 seconds and activated automatically, to force check earlier use the HTTP GET command:</p>
 
 <p><code>http://ipaddress:port/reload_config</code></p>
 
@@ -534,7 +534,7 @@ See <a href='https://en.wikipedia.org/wiki/Percent-encoding' target="_blank">Wik
 <p>If errors are detected in configuration files, they are disregarded and relevant information is shown on the above link.</p>
 
 <aside class="notice">
-Please note that not all mistakes for your desired solution are considered errors while verifying  configuration file. For example, too big or small selected fontsize for the defined area is not a mistake for the software, but it may  be unreadable on the screen - test and confirm your configuration visually.
+Please note that not all mistakes for your desired solution are considered errors while verifying configuration file. For example, too big or small selected font size for the defined area is not a mistake for the software, but it may be unreadable on the screen - test and confirm your configuration visually.
 </aside>
 <h2 id='managing-brightness-manually'>Managing brightness manually</h2>
 <aside class="notice">
@@ -553,7 +553,7 @@ NOTE! Disable internal brightness scheduler to avoid it from overriding the manu
 
 <p><code>&quot;sensorBrightness&quot;: true,</code></p>
 
-<p>It is possible to create custom brightness schedule, please contact Ampron for more details.</p>
+<p>It is possible to create a custom brightness schedule, please contact Ampron for more details.</p>
 <h2 id='changing-network-configuration'>Changing Network configuration</h2>
 <aside class="notice">
 Network parameters management is not currently supported over API for Box MediaPlayers. Box MediaPlayers network parameters shall be managed with remote control over system  GUI.
