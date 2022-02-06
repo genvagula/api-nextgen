@@ -2,7 +2,9 @@
 
 ## Version 2.2
 
-*January 19, 2018*
+*January 19, 2018*pühapäev, 06. veebruar 2022 12:33 
+
+
 
 - Fixes bugs with some non-roman languages not generating unique headers
 - Adds editorconfig, thanks to [Jay Thomas](https://github.com/jaythomas)

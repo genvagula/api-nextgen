@@ -12,29 +12,51 @@ You're going to need:
 
 ### Getting Set Up
 
-1. Fork this repository on GitHub.
-2. Clone *your forked repository* (not our original one) to your hard drive with `git clone https://github.com/YOURUSERNAME/slate.git`
-3. `cd slate`
-4. Initialize and start Slate. You can either do this locally, or with Vagrant:
+open terminal
 
-```shell
-# either run this to run locally
-bundle install
-bundle exec middleman server
-
-# OR run this to run with vagrant
-vagrant up
+```
+git clone git@github.com:genvagula/api-nextgen.git
 ```
 
+```
+cd api-nextgen/
+```
 
-# Publishing API documentation
+```
+bundle exec middleman server
+```
 
-1. Make sure you're working on a fork in your own account, not our original repo: git remote show origin.
-2. Commit your changes to the markdown source: git commit -a -m "Update index.md"
-3. Push the markdown source changes to GitHub: git push
-4. Run ./deploy.sh
+go to browser:
+http://localhost:4567
 
-You can now see the docs at http://localhost:4567. Whoa! That was fast!
+Edit MD files from folder: `/home/ampron/api-nextgen/source`
 
-Now that Slate is all set up on your machine, you'll probably want to learn more about [editing Slate markdown](https://github.com/lord/slate/wiki/Markdown-Syntax), or [how to publish your docs](https://github.com/lord/slate/wiki/Deploying-Slate).
+Hit refresh in browser after editing, to see changes
+
+to stop middleman server, use shortcut `ctrl+C` in terminal
+
+# Publishing
+
+1. Make sure you're working on a fork in your own account, not our original repo: 
+```
+git remote show origin
+```
+2. Commit your changes to the markdown source:
+```
+git commit -a -m "Updates to API"
+```
+3. Push the markdown source changes to GitHub: 
+```
+git push
+```
+4. Run 
+```
+./deploy.sh
+```
+
+**If all is good, then delete api-nextgen folder**
+
+# Links
+[editing Slate markdown](https://github.com/lord/slate/wiki/Markdown-Syntax)
+[how to publish your docs](https://github.com/lord/slate/wiki/Deploying-Slate).
 
