@@ -21,13 +21,13 @@ This page describes the configuration of Ampron LED and LCD displays communicati
 
 ## AmpronLED NextGen software
 
-AmpronLED NextGen software is designed to drive and monitor the status of Ampron LED and LCD displays. Our LED and LCD display hardware and AmpronLED NextGen software together combine the solution that we define as Smart Display System.
+AmpronLED NextGen software is designed to control, manage and monitor Ampron LED and LCD displays. Our LED and LCD displays hardware and AmpronLED NextGen software together combine the solution that we define as Smart Display System.
 
-Current API defines the ways of configuring and communicating with the software. The general approach, method, syntax and semantics are described in the following chapters.
+Current API page defines the ways of configuring and communicating with the software. The general approach, method, syntax and semantics are described in the following chapters.
 
-The communication protocol is defined to a level of technical detail that should assure a clear understanding of how to drive, monitor and manage the software and displays.
+The communication protocol is defined to a level of technical detail which should assure a clear understanding of how to control, monitor and manage the software and displays.
 
-Following is structured in a way that on the left side you will see descriptions and on the right side are the example values.
+Following is structured in a way that on the left side you will see descriptions and on the right side are the examples to include to configurations files.
 
 # Communication Protocol
 
@@ -58,7 +58,7 @@ The complete system is composed of the following components:
 
 *Note: as for generalization purposes, only Ampron standard software with its communication format, syntax and semantics are described.*
 
-**SLDS Display Units** are the visualization units (LED, LCD/TFT or VMS displays) that provide the visual results of communication between Third Party Communication Module and AmpronLED NextGen software.
+**SLDS Display Units** are the visualization units (LED, LCD/TFT or VMS displays) which provide the visual results of communication between Third Party Communication Module and AmpronLED NextGen software.
 
 **Communication Network** is considered to include all equipment and measures between TPCM and SLDS Display Units.
 
@@ -70,7 +70,7 @@ The complete system is composed of the following components:
 Messaging between TPCM and AmpronLED NextGen is performed by using **HTTP GET, PUT or POST** methods. Additionally **HTTPS and messages polling** are available
 
 ### Syntax
-Control message standard format between TPCM and AmpronLED NextGen is HTTP Request:
+Control message simplest format between TPCM and AmpronLED NextGen is HTTP GET Request:
 
 `GET http://ipaddress:port/mlds?nameX=valueX&nameY=valueY&nameZ=valueZ`
 
@@ -99,20 +99,21 @@ Please see the next chapter for details
 ## Variables and Requests
 
 ### Displays (id)
-id is the identifier of the virtual display within the physical display which can be controlled separately from other virtual displays (id-s). Every physical display can have multiple numbers of virtual displays in it. 
+id is the identifier of the virtual display within the physical display which can be controlled separately of other virtual displays (id-s) in the same configuration file. Every physical display can have multiple number of virtual displays in it. Virtual displays are allowed to overlap, however it is much more difficult to keep track on their status in this case. 
 
-Note that the first defined id is considered to be MAIN display and other control specific parameters(eg. brightness) must be defined there.
+Note that first defined id is considered to be MAIN display and other control specific parameters(eg.brightness) must be defined there.
 
 From the communications point of view, only one id can be defined in a single GET request.
 
-id-s are defined in the `config.json` file, inside the block named “id”.
+
+id-s are defined in `config.json` file, inside the block named “id”.
 
 `GET http://ipaddress:port/mlds?id=GATE_2&layout=vehiclenumber&nameZ=valueZ`
 
 ### Layouts 
 Layouts are configurable views of LED/LCD displays. There can be multiple layouts for every single display (id). However, from the communications point of view, only one layout can be defined in a single GET request.
 
-Layouts are defined in the `config.json` file, inside the block named “layout”.
+Layouts are defined in `config.json` file, inside the block named “layout”.
 
 `GET http://ipaddress:port/mlds?id=GATE_2&layout=vehiclenumber&nameZ=valueZ`
 
@@ -122,10 +123,14 @@ If there are no pairs or fewer pairs than defined in Area configuration, the req
 
 `GET http://ipaddress:port/mlds?id=GATE_2&layout=vehiclenumber&kiosk=21&plate=123ABC`
 
+Areas are allowed to overlap for specific applications and text areas can have transparent backgrounds, however it is more difficult to keep track on the visual side if areas are overlapped
+
 ## Status Responses 
 ### Command Status
 AmpronLED NextGen software confirms synchronously with "command received" if the HTTP GET request is received and does not contain forbidden elements. It does not always mean that something is visualized or changed on the screen.
-AmpronLED NextGen software confirms the last control message status by visualising it at:
+Faults in layout, area or params values are reported synchronously and request is disregarded.
+
+AmpronLED NextGen software saves the last control message for every id and visualizes them with timestamp at:
 
 `http://ipaddress:port/info`
 
@@ -139,10 +144,10 @@ AmpronLED NextGen software current network configuration is visible at:
 
 `http://ipaddress:port/getethernetconfig`
 
-NOTE: this feature is not supported for LCD player boxes
+NOTE: this feature is not supported for Box MediaPlayers
 
 ## Addressing 
-There can be 1 SLDS unit operated by one AmpronLED NextGen instance, however, multiple id-s can be present in `config.json`:
+There can be 1 SLDS unit operated by one AmpronLED NextGen instance, however multiple id-s can be present in `config.json`:
 
 MLDS unit identifier -> variable nameX is “id”, value is string max 255 chars
 
@@ -159,17 +164,24 @@ See <a href='https://en.wikipedia.org/wiki/Percent-encoding' target="_blank">Wik
 The main configuration is set in a `config.json` file. Other configuration items are defined in various files and are linked to the main file according to specific needs using referencing.
 
 ## Uploading configuration
-After changes to the configuration, configuration files must:  
-(a) be uploaded to SLDS via SFTP or  
-(b) zipped and made available to be reached at desired URL.  
+OPTION 1: SSH
+(a)Log in over SSH with your credentials into the SLDS and modify configuration file directly.
+(b)Save configurations file
+(c) give command: 
+
+`http://ipaddress:port/reload_config`
+
+OPTION 2: HTTP GET
+(a) Download current configuration file from: `http://ipaddress:port/load_config` , edit it and save. 
+(b) After changes to configuration, configuration files must be zipped and made available to be reached at desired URL.  
   
-To download configuration files to SLDS, a relevant HTTP GET command must be given:
+To load configuration files to SLDS, relevant HTTP GET command must be given:
 
 `http://ipaddress:port/load_config?url=http://URL/conf.zip`
 
 ## Activation of new configuration
 
-Configuration is checked every 3000 seconds and activated automatically, to force check earlier use the HTTP GET command:
+Configuration is checked every 3000 seconds and activated automatically, to force check earlier use HTTP GET command:
 
 `http://ipaddress:port/reload_config`
 
@@ -179,24 +191,35 @@ After configuration change, check the status at:
 
 If errors are detected in configuration files, they are disregarded and relevant information is shown on the above link.
 
-Please note that not all mistakes for your desired solution are considered errors while verifying  the configuration file. For example, too big or small a selected font size for the defined area is not a mistake for the software, but it may  be unreadable on the screen - test and confirm your configuration visually.
+<aside class="notice">
+Please note that not all mistakes for your desired solution are considered errors while verifying  configuration file. For example, too big or small selected fontsize for the defined area is not a mistake for the software, but it may  be unreadable on the screen - test and confirm your configuration visually.
+</aside>
 
-## Managing brightness manually (NOT available for Box Mediaplayers)
+
+## Managing brightness manually 
+
+<aside class="notice">
+Brightness management is not supported by Box MediaPlayers. Brightness should be managed by LED or LCD devices.
+</aside>
 
 LED Screen brightness can be managed manually by sending HTTP GET request with desired value 0...100:
 
 `http://ampronledIP:port/brightness/VALUE`
 
 <aside class="notice">
-NOTE! To disable the internal brightness scheduler to avoid it from overriding the manual value:
+NOTE! Disable internal brightness scheduler to avoid it from overriding the manual value:
 </aside>
 define in `config.json`:  
     
 `"sensorBrightness": true,`
 
-It is possible to create a custom brightness schedule, please contact Ampron for more details.
+It is possible to create custom brightness schedule, please contact Ampron for more details.
 
-## Changing Network configuration (NOT available for Box Mediaplayers)
+## Changing Network configuration 
+
+<aside class="notice">
+Network parameters management is not currently supported over API for Box MediaPlayers. Box MediaPlayers network parameters shall be managed with remote control over system  GUI.
+</aside>
 
 To change network configuration and enable/disable DHCP use commands (NB! remember, this should be used only if one id is defined in `config.json`):
 
@@ -389,7 +412,7 @@ to check status:
 
 ```
 
-Define the following value in the `config.json` file:
+Define the following value in `config.json` file:
 
 `port`        -> Numerical value within the range of from 1025 up to 65535
 
@@ -406,15 +429,15 @@ Define the following value in the `config.json` file:
 
 Crons are scheduled tasks to be completed. 
 
-`“type“`          -> there are 4 types: 
-						"sendInfo" - makes HTTP POST to defined URL/conf
-						"data" - strictly for localhost crons
-						"loadLastRequest" - repeats last received request
-						"url" - visits defined URL in the background
+`“type“`		-> there are 4 types:
+					`“sendInfo“` - makes HTTP POST to defined URL/conf
+					`“data“` - strictly for localhost crons
+					`“loadLastRequest“` - repeats last received request
+					`“url“` - visits defined URL in the background
 
-`“value“`         -> URL for "sendInfo" and "url", command for "data"
+`“value“`		-> URL for "sendInfo" and "url", command for "data"
 
-`“cron“`         -> standard 6-field cron
+`“cron“`		-> standard 6-field cron, first field is seconds
 
 ## Pollers
 
@@ -425,11 +448,11 @@ Crons are scheduled tasks to be completed.
 
 ```
 
-Pollers are specific tasks to retrieve commands from the external locations after defined intervals 
+Pollers are specific tasks to retreive commands from external location after defined intervals 
 
-`“url“`           -> location of the data source, recommended to use IP
+`“url“`			-> location of the data source, recommended to use IP
 
-`“interval“`      -> time interval in seconds between polling data from source 
+`“interval“`	-> time interval in seconds between polling data from source 
 
 
 Polled source file content must follow the GET command structure:
@@ -445,6 +468,8 @@ Polled source file content must follow the GET command structure:
 There are custom pollerMappers available for certain APIs and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.
 </aside>
 
+
+
 ## Displays Group
  
 ```json
@@ -458,12 +483,12 @@ There are custom pollerMappers available for certain APIs and databases. It is a
 "DISPLAYID"
 ```
 
-For adding a new display define the following value in `config.json` file:
+For adding new display define following value in `config.json` file:
 
 `Display ID` - String type unique value, up to 255 characters
 
 <aside class="notice">
-Replace default DISPLAYID with your own unique display ID name. You can use multiple DISPLAYID-s, they are then called virtual displays.
+Replace default DISPLAYID with your own unique display ID name. You can use multiple DISPLAYID-s, they are then called virtual displays and must be controlled by separate GET commands.
 </aside>
 
 
@@ -479,7 +504,7 @@ Define the following value in `config.json` file:
 `displayName`        -> String type value, up to 255 characters
 
 
-## Display IP and Port (these are not used by AmpronLED NextGen, remains for backward compatibility)
+## Display IP and Port (these are not used by AmpronLED NextGen, exist for backward compatibility)
 
 ```json
 
@@ -515,6 +540,10 @@ Define the following value in `config.json` file:
 
 ## Brightness management
 
+<aside class="notice">
+Brightness management is not supported by Box MediaPlayers. Brightness shall be managed by LED or LCD device.
+</aside>
+
 ```json
 "sensorBrightness": "false",
 "brightnessUrl": "http://yoururl.com/brightnessvalue.txt",
@@ -522,15 +551,12 @@ Define the following value in `config.json` file:
 
 Define the following value in `config.json` file:
 
-`sensorBrightness`          -> true - if your solution has integrated brightness sensor or you 	
-							   would like to manage brightness manually
-							   false - to use internal or custom scheduler or brightness poller
-`brightnessUrl`				-> url of the brightness source file, shall be text file 		
+`sensorBrightness`          -> `“true“` - if your solution has integrated brightness 								sensor or you would like to manage brightness manually
+							   `“false“` - to use internal or custom scheduler  for brightness poller
+`brightnessUrl`				-> url of the brightness source file, shall be text file	
 							   containing value 0 ... 100
 
-<aside class="notice">
-Brightness management is not supported by Box MediaPlayers
-</aside>
+
 
 ## Display Size
 
@@ -561,8 +587,8 @@ Define the following values in `config.json` file:
 
 `completeUrls`     -> define URL to visit in background after boot is complete
 
-`loadLastRequest`  -> true - last received request is loaded after boot (default)
-					  false - disable loading last request after boot
+`loadLastRequest`  -> `“true“` - last received request is loaded after boot (default)
+					  `“false“` - disable loading last request after boot
 
 `image`            -> define logo file to show after boot and showing IP is finished
 
@@ -590,6 +616,8 @@ Define the following value in `config.json` file:
 <aside class="notice">
 Consider the values that make sense in your overall system configuration.
 </aside>
+
+
 
 ## Area Coordinates
 
@@ -635,23 +663,24 @@ Define the following values in `config.json` file:
 
 If the area type `static` was chosen then define section `static` and add following variables:
   
-`align` -> text alignment. Possible values `center`, `right` or `left`
+`align` -> text alignment. Possible values `center`, `right` or `left` 
 `font` -> define font file name, font file in .ttf format must be available in /fonts folder  
 `fontSize` -> font size in pixels, recommended to be smaller than area height  
 `fontColor` -> font color in RGB  
 `ttl` -> time in seconds after which content is erased or replaced by "defaultValue"  
-`defaultValue` -> after expiration of ttl, the area content can be define as default text or image (picture1.png)  
+`defaultValue` -> after expiration of ttl, the area content can be define as default text or image (eg, `picture1.png`)  
 `params` -> parameters subgroup. Fixed value  
 `TEXTID` -> String type value, up to 255 characters  
 `text` -> Text to be displayed, up to 255 characters  
   
-For "text" and "static" areas it is possible to define font color and size also with the GET request: 
+For `text` and `static` areas it is possible to define font color and size also with the GET request: 
 
 `http://ampronledIP:port/mlds?id=DISPLAY_ID&layout=LAYOUT_NAME&AREA_NAME=HELLO&fontColor[AREA_NAME]=0_255_255&fontSize[AREA_NAME]=14`  
   
-,where 0_255_255 is the color of text in RGB and 14 is fontsize in pt
+,where 0_255_255 is the color of text in RGB and 14 is fontsize in pt.
 
-It is possible to define the background colour of "text" and "static" areas text. To set the background colour of text, define the following parameter under the relevant area:
+
+It is possible to define background color of `text` and `static` areas text. To set the background color of text, define following parameter under the relevant area:
 
 `"backgroundColor": "0 255 255",`    whereas "0 255 255" is the color of text background in RGB
 
@@ -665,6 +694,7 @@ whereas 127 is alpha channel value 0...127
 
 ```json
 "align": "center",
+"font": "font2.ttf",
 "fontSize": "24",
 "fontColor": "255 255 255"
 "textFromStart":"true",
@@ -675,9 +705,10 @@ whereas 127 is alpha channel value 0...127
 
 ```
 
-If the area type chosen was `text` then define the following variables:
+If the area type chosen was `text` then define following variables:
 
-`align`     -> text alignment. Possible values `center`, `right` or `left`. Valid only when text fits into area.  
+`align`     -> text alignment. Possible values `center`, `right` or `left`. Valid only when text fits into area.
+`font` -> define font file name, font file in .ttf format must be available in /fonts folder  
 `fontSize`  -> font size in pixels, recommended to be smaller than area height  
 `fontColor` -> font color in RGB  
 `textFromStart` -> start scrolling text from beginning on update  
@@ -686,13 +717,13 @@ If the area type chosen was `text` then define the following variables:
 `scrollSpeed` -> manage scrolling speed, values 0 to 8, default 4  
 `font` -> assign specific font to the area, relevant .ttf file must be located in `fonts/filename`, relative to `ampronled`  
 
-For "text" and "static" areas it is possible to define font color also with the GET request: 
+For `text` and `static` areas it is possible to define font color also with the GET request: 
 
 `http://ampronledIP:port/mlds?id=DISPLAY_ID&layout=LAYOUT_NAME&AREA_NAME=HELLO&fontColor[AREA_NAME]=0_255_255`  
   
   ,where 0_255_255 is the color of text in RGB
 
-It is possible to define background color of "text" and "static" areas text. To set the background color of text, define following parameter under the relevant area:
+It is possible to define background color of `text` and `static` areas text. To set the background color of text, define following parameter under the relevant area:
 
 `"backgroundColor": "0 255 255",`  
   
@@ -727,9 +758,9 @@ All files must be located in the catalogue `images/filename`, relative to `ampro
           }
 ```
 
-If the chosen area type was `video` then define the following variables:
+If the chosen area type was `video` then define following variables:
 
-`VIDEOID`    -> String type unique value, up to 255 characters
+`VIDEOID`    -> String type unique value, up to 255 characters 
 `filename1.mp4`    -> String type value, up to 255 characters filename with the filename extension.
 
 All files must be located in the catalogue `images/filename`, relative to `ampronled`
@@ -744,7 +775,9 @@ All files must be located in the catalogue `images/filename`, relative to `ampro
 "dateOffset": "+3"
 "dateFormat": "yyyy-MM-dd",
 
+
 ```
+
 If the area type chosen was `date` then define following variables:
 
 `fontSize`  -> font size in pixels, must be smaller than area height  
@@ -788,16 +821,21 @@ If the area type chosen was `date` then define following variables:
           }
 ```
 
-If the chosen area type was `audio` then define the following variables:
+If the chosen area type was `audio` then define following variables:
 
-`AUDIOID`    -> String type unique value, up to 255 characters
+`AUDIOID`    -> String type unique value, up to 255 characters 
 `filename1.mp3`    -> String type value, up to 255 characters filename with the filename extension.
 
 All files must be located in the catalogue `images/filename`, relative to `ampronled`
 
-The audio file is played in a loop, to stop playing send command with the empty area
+Audio file is played in loop, to stop playing send command with empty area
 
 ### Web area parameters 
+
+<aside class="warning">
+Web area displaying functionaloty is offered "as is", verify suitability with your device and chosen URL and how it will look on the screen. 
+Dont forget about GDPR messages and checking after site upgrades.
+</aside>
 
 ```json
 "coordinates": "0 0 1919 1079",
@@ -815,18 +853,18 @@ If the chosen area type was `web` then define following variables:
 `URLID`    -> String type unique value, up to 255 characters
 `https://someurl2`    -> Standard URL-s
 
-<aside class="warning">
-Web area displaying functionality is offered "as is", verify suitability with your device and chosen URL how it will look on the screen. Don't forget about GDPR messages and checking after site upgrades.
-</aside>
+
 
 
 ## Monitoring and BITE
 
-Status information of SLDS can be checked `http://ipaddress:port/info` and `http://ipaddress:port/status`
+Status information of configuration, resolution, server, system time and last commands of SLDS can be checked `http://ipaddress:port/info` and `http://ipaddress:port/status`
 
-It is possible to check a screenshot of the current view on the screen(this will currently not show video area content): `http://ipaddress:port/screenshot`
+Status information can be pushed via HTTP POST message to desired URL.
+
+It is possible to check screenshot of current view on the screen(this will currently not show video area content): `http://ipaddress:port/screenshot`
 
 ## Logging
 
 Logging should be implemented by TPCM via checking the page at:  
-`http://ipaddress:port/info`
+`http://ipaddress:port/info` or HTTP POST feature of the same page.

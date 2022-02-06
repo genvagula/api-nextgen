@@ -3,7 +3,7 @@
 ## Brightness control 
 
 <aside class="warning">
-Brightness control is not available for Box Media Players. 
+Brightness controll is not available for Box Media Players. 
 </aside>
 
 ### It is possible to change the brightness of the display in 5 different ways:
@@ -16,8 +16,8 @@ Default sunset times are taken for local longitude and latitude.
 
 ### 2. Automatic daylight, specific location
 
-With this mode, it is possible to define the sunrise and sunset times and also relevant brightness %, for each half month.
-To use this feature, it is needed to add a specific `brightness-schedule.json` file to the ampronled directory (with X permissions), if the file is present then it is used, if not then default schedule is used).
+With this mode, it is possible to define the sunrise and sunset times and also relevant brightness %, for each half months.
+To use this feature, it is needed to add a specific `brightness-schedule.json` file to ampronled directory (with X permissions), if the file is present then it is used, if not then default schedule is used).
 
 ### 3. Manual brightness for a single screen
 
@@ -31,7 +31,7 @@ To use this feature send HTTP GET command to the ampronled software:
 
 VALUE can be from 1 to 100
 
-### 4. Brightness polling from a remote source
+### 4. Brightness polling from remote source
 
 Define:
 
@@ -41,9 +41,10 @@ Define:
 -> url of the brightness source file, shall be text file containing value 0 ... 100
 
 
+
 ### 5. Advanced automatic brightness management
 
-It is possible to manipulate different types of data to manage the brightness of screens eg. open web RSS feeds, parse XML, use MODBUS/TCP etc. This feature requires an additional Ampron Monitoring Module hardware unit and Ampron Monitoring Software.
+It is possible to manipulate different types of data to manage the brightness of screens eg.open web RSS feeds, parsing XML, using MODBUS/TCP etc. This feature requires additional Ampron Monitoring Module hardware unit and Ampron Monitoring Software.
 
 ## Configuration
 
@@ -55,7 +56,7 @@ The main configuration is set in a `config.json` file. Other configuration items
 After changes to the configuration, the configuration must be reloaded for changes to take effect
 </aside>
 
-### Define text colour
+## Define text colour
 
 For `"text"` and `"static"` areas, it is possible to define font colour also with the GET request.
 
@@ -63,7 +64,7 @@ For `"text"` and `"static"` areas, it is possible to define font colour also wit
 
 where 0_255_255 is the colour of the text in RGB
 
-### Set and change scroll-speed
+## Set and change scroll-speed
 
 Define parameter:
 
@@ -71,7 +72,7 @@ Define parameter:
 
 if the parameter is not defined then default scroll speed is 4
 
-### Set text background colour
+## Set text background colour
 
 It is possible to define the background colour of `"text"` and `"static"` areas text.
 
