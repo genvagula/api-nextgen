@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>AmpronLED NextGen API</title>
+    <title>API Documentation</title>
 
     <style>
       .highlight table td { padding: 5px; }
@@ -198,10 +198,10 @@
     </style>
     <link href="stylesheets/screen.css" rel="stylesheet" media="screen" />
     <link href="stylesheets/print.css" rel="stylesheet" media="print" />
-      <script src="javascripts/all.js"></script>
+      <script src="javascripts/all_nosearch.js"></script>
   </head>
 
-  <body class="index" data-languages="[&quot;json&quot;]">
+  <body class="index" data-languages="[]">
     <a href="#" id="nav-button">
       <span>
         NAV
@@ -210,13 +210,6 @@
     </a>
     <div class="toc-wrapper">
       <img src="images/logo.png" class="logo" alt="Logo" />
-        <div class="lang-selector">
-              <a href="#" data-language-name="json">JSON</a>
-        </div>
-        <div class="search">
-          <input type="text" class="search" id="input-search" placeholder="Search">
-        </div>
-        <ul class="search-results"></ul>
       <div id="toc" class="toc-list-h1">
           <li>
             <a href="#introduction" class="toc-h1 toc-link" data-title="introduction">Introduction</a>
@@ -326,39 +319,26 @@
                   </li>
               </ul>
           </li>
-          <li>
-            <a href="#errors" class="toc-h1 toc-link" data-title="errors">Errors</a>
-          </li>
-          <li>
-            <a href="#how-to-features" class="toc-h1 toc-link" data-title="how-to-features">How To (Features)</a>
-              <ul class="toc-list-h2">
-                  <li>
-                    <a href="#brightness-control" class="toc-h2 toc-link" data-title="brightness-control">Brightness control</a>
-                  </li>
-                  <li>
-                    <a href="#configuration" class="toc-h2 toc-link" data-title="configuration">Configuration</a>
-                  </li>
-                  <li>
-                    <a href="#define-text-colour" class="toc-h2 toc-link" data-title="define-text-colour">Define text colour</a>
-                  </li>
-                  <li>
-                    <a href="#set-and-change-scroll-speed" class="toc-h2 toc-link" data-title="set-and-change-scroll-speed">Set and change scroll-speed</a>
-                  </li>
-                  <li>
-                    <a href="#set-text-background-colour" class="toc-h2 toc-link" data-title="set-text-background-colour">Set text background colour</a>
-                  </li>
-              </ul>
-          </li>
       </div>
-        <ul class="toc-footer">
-            <li><a href='https://ampron.eu/article/ampron-led-display-api-configuration/' target="_blank">See sample use case</a></li>
-            <li><a href="mailto:team@ampron.eu?subject=Question about API">Send Us Questions</a></li>
-        </ul>
     </div>
     <div class="page-wrapper">
       <div class="dark-box"></div>
       <div class="content">
-        <h1 id='introduction'>Introduction</h1>
+        <hr>
+
+<p>title: AmpronLED NextGen API</p>
+
+<p>language_tabs: # must be one of https://git.io/vQNgJ
+  - json: JSON</p>
+
+<p>toc_footers:
+  - <a href='https://ampron.eu/article/ampron-led-display-api-configuration/' target="_blank">See sample use case</a>
+  - <a href="mailto:team@ampron.eu?subject=Question about API">Send Us Questions</a></p>
+
+<p>includes:
+  - errors
+  - howto</p>
+<h2 id='search-true'>search: true</h2><h1 id='introduction'>Introduction</h1>
 <p>This page describes the configuration of Ampron LED and LCD displays communication protocol -  AmpronLED NextGen. </p>
 <h2 id='ampronled-nextgen-software'>AmpronLED NextGen software</h2>
 <p>AmpronLED NextGen software is designed to control, manage and monitor Ampron LED and LCD displays. Our LED and LCD displays hardware and AmpronLED NextGen software together combine the solution that we define as Smart Display System.</p>
@@ -770,13 +750,14 @@ Network parameters management is not currently supported over API for Box MediaP
 
 <p><code>“interval“</code>    -&gt; time interval in seconds between polling data from source </p>
 
-<p>Polled source file content must follow the GET command structure:</p>
-
-<p>{
+<p>Polled source file content must follow the GET command structure:
+<code>json
+        {
         &quot;id&quot;: &quot;GATE_OUT2&quot;,
         &quot;layout&quot;: &quot;vehicle&quot;,
         &quot;numberplate&quot;: &quot;123ABC&quot;
-        }</p>
+        }
+</code></p>
 
 <aside class="notice">
 There are custom pollerMappers available for certain APIs and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.
@@ -1186,74 +1167,9 @@ Dont forget about GDPR messages and checking after site upgrades.
 <h2 id='logging'>Logging</h2>
 <p>Logging should be implemented by TPCM via checking the page at:<br>
 <code>http://ipaddress:port/info</code> or HTTP POST feature of the same page.</p>
-<h1 id='errors'>Errors</h1>
-<p>AmpronLED NextGen visualises errors and current status at<br>
-<code>http://ampronledIP:port/info</code></p>
-
-<p>To check what is currently on screen requwst for screenshot:<br>
-<code>http://ipaddress:port/screenshot</code></p>
-<h1 id='how-to-features'>How To (Features)</h1><h2 id='brightness-control'>Brightness control</h2>
-<aside class="warning">
-Brightness controll is not available for Box Media Players. 
-</aside>
-<h3 id='it-is-possible-to-change-the-brightness-of-the-display-in-5-different-ways'>It is possible to change the brightness of the display in 5 different ways:</h3><h3 id='1-automatic-daylight'>1. Automatic daylight</h3>
-<p>This is the default mode, brightness is changed between 50% and 100% automatically. Time of change is defined by sunset and sunrise with an accuracy of 2 weeks, example:<br>
-in the first half of May, the daytime starts later than in the second half of May and in the first half of June later than in the second half of May etc.<br>
-Default sunset times are taken for local longitude and latitude.</p>
-<h3 id='2-automatic-daylight-specific-location'>2. Automatic daylight, specific location</h3>
-<p>With this mode, it is possible to define the sunrise and sunset times and also relevant brightness %, for each half months.
-To use this feature, it is needed to add a specific <code>brightness-schedule.json</code> file to ampronled directory (with X permissions), if the file is present then it is used, if not then default schedule is used).</p>
-<h3 id='3-manual-brightness-for-a-single-screen'>3. Manual brightness for a single screen</h3>
-<p>To enable manual brightness setting feature, define the following parameter at <code>&quot;displayIP&quot;</code> level:</p>
-
-<p><code>&quot;sensorBrightness&quot;: true</code>,</p>
-
-<p>To use this feature send HTTP GET command to the ampronled software:</p>
-
-<p><code>http://ampronledIP:port/brightness/VALUE?id=DISPLAY_ID</code></p>
-
-<p>VALUE can be from 1 to 100</p>
-<h3 id='4-brightness-polling-from-remote-source'>4. Brightness polling from remote source</h3>
-<p>Define:</p>
-
-<p>&quot;sensorBrightness&quot;: &quot;false&quot;,
-&quot;brightnessUrl&quot;: &quot;http://yoururl.com/brightnessvalue.txt&quot;,</p>
-
-<p>-&gt; url of the brightness source file, shall be text file containing value 0 ... 100</p>
-<h3 id='5-advanced-automatic-brightness-management'>5. Advanced automatic brightness management</h3>
-<p>It is possible to manipulate different types of data to manage the brightness of screens eg.open web RSS feeds, parsing XML, using MODBUS/TCP etc. This feature requires additional Ampron Monitoring Module hardware unit and Ampron Monitoring Software.</p>
-<h2 id='configuration'>Configuration</h2><h3 id='description'>Description</h3>
-<p>The main configuration is set in a <code>config.json</code> file. Other configuration items are defined in various files and are linked to the main file according to specific needs.</p>
-
-<aside class="warning">
-After changes to the configuration, the configuration must be reloaded for changes to take effect
-</aside>
-<h2 id='define-text-colour'>Define text colour</h2>
-<p>For <code>&quot;text&quot;</code> and <code>&quot;static&quot;</code> areas, it is possible to define font colour also with the GET request.</p>
-
-<p><code>http://ampronledIP:port/mlds?id=DISPLAY_ID&amp;layout=LAYOUT_NAME&amp;AREA_NAME=HELLO&amp;fontColor[AREA_NAME]=0_255_255</code></p>
-
-<p>where 0_255_255 is the colour of the text in RGB</p>
-<h2 id='set-and-change-scroll-speed'>Set and change scroll-speed</h2>
-<p>Define parameter:</p>
-
-<p><code>&quot;scrollSpeed&quot;: &quot;VALUE&quot;,</code> VALUE - 0...8, 0-fastest and 8-slowest</p>
-
-<p>if the parameter is not defined then default scroll speed is 4</p>
-<h2 id='set-text-background-colour'>Set text background colour</h2>
-<p>It is possible to define the background colour of <code>&quot;text&quot;</code> and <code>&quot;static&quot;</code> areas text.</p>
-
-<p>To set the background colour of text, define the following parameter under the relevant area:</p>
-
-<p><code>&quot;backgroundColor&quot;: &quot;0 255 255&quot;</code>, whereas <code>&quot;0 255 255&quot;</code> is the color of text background in RGB.</p>
-
-<p>It is also possible to define an alpha channel for this feature, <code>&quot;backgroundColor&quot;: &quot;0 255 255 127&quot;</code>, whereas 127 is alpha channel value 0...127</p>
 
       </div>
       <div class="dark-box">
-          <div class="lang-selector">
-                <a href="#" data-language-name="json">JSON</a>
-          </div>
       </div>
     </div>
   </body>
