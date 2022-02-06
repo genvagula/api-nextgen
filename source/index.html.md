@@ -23,9 +23,9 @@ This page describes the configuration of Ampron LED and LCD displays communicati
 
 AmpronLED NextGen software is designed to control, manage and monitor Ampron LED and LCD displays. Our LED and LCD displays hardware and AmpronLED NextGen software together combine the solution that we define as Smart Display System.
 
-Current API page defines the ways of configuring and communicating with the software. The general approach, method, syntax and semantics are described in the following chapters.
+The current API page defines the ways of configuring and communicating with the software. The general approach, method, syntax and semantics are described in the following chapters.
 
-The communication protocol is defined to a level of technical detail which should assure a clear understanding of how to control, monitor and manage the software and displays.
+The communication protocol is defined to a level of technical detail that should assure a clear understanding of how to control, monitor and manage the software and displays.
 
 Following is structured in a way that on the left side you will see descriptions and on the right side are the examples to include to configurations files.
 
@@ -58,7 +58,7 @@ The complete system is composed of the following components:
 
 *Note: as for generalization purposes, only Ampron standard software with its communication format, syntax and semantics are described.*
 
-**SLDS Display Units** are the visualization units (LED, LCD/TFT or VMS displays) which provide the visual results of communication between Third Party Communication Module and AmpronLED NextGen software.
+**SLDS Display Units** are the visualization units (LED, LCD/TFT or VMS displays) that provide the visual results of communication between Third Party Communication Module and AmpronLED NextGen software.
 
 **Communication Network** is considered to include all equipment and measures between TPCM and SLDS Display Units.
 
@@ -99,21 +99,21 @@ Please see the next chapter for details
 ## Variables and Requests
 
 ### Displays (id)
-id is the identifier of the virtual display within the physical display which can be controlled separately of other virtual displays (id-s) in the same configuration file. Every physical display can have multiple number of virtual displays in it. Virtual displays are allowed to overlap, however it is much more difficult to keep track on their status in this case. 
+id is the identifier of the virtual display within the physical display which can be controlled separately from other virtual displays (id-s) in the same configuration file. Every physical display can have a multiple numbers of virtual displays in it. Virtual displays are allowed to overlap, however, it is much more difficult to keep track of their status in this case. 
 
-Note that first defined id is considered to be MAIN display and other control specific parameters(eg.brightness) must be defined there.
+Note that the first defined id is considered to be MAIN display and other control specific parameters(eg. brightness) must be defined there.
 
 From the communications point of view, only one id can be defined in a single GET request.
 
 
-id-s are defined in `config.json` file, inside the block named “id”.
+id-s are defined in the `config.json` file, inside the block named “id”.
 
 `GET http://ipaddress:port/mlds?id=GATE_2&layout=vehiclenumber&nameZ=valueZ`
 
 ### Layouts 
 Layouts are configurable views of LED/LCD displays. There can be multiple layouts for every single display (id). However, from the communications point of view, only one layout can be defined in a single GET request.
 
-Layouts are defined in `config.json` file, inside the block named “layout”.
+Layouts are defined in the `config.json` file, inside the block named “layout”.
 
 `GET http://ipaddress:port/mlds?id=GATE_2&layout=vehiclenumber&nameZ=valueZ`
 
@@ -123,14 +123,14 @@ If there are no pairs or fewer pairs than defined in Area configuration, the req
 
 `GET http://ipaddress:port/mlds?id=GATE_2&layout=vehiclenumber&kiosk=21&plate=123ABC`
 
-Areas are allowed to overlap for specific applications and text areas can have transparent backgrounds, however it is more difficult to keep track on the visual side if areas are overlapped
+Areas are allowed to overlap for specific applications and text areas can have transparent backgrounds, however, it is more difficult to keep track on the visual side if areas are overlapped
 
 ## Status Responses 
 ### Command Status
 AmpronLED NextGen software confirms synchronously with "command received" if the HTTP GET request is received and does not contain forbidden elements. It does not always mean that something is visualized or changed on the screen.
-Faults in layout, area or params values are reported synchronously and request is disregarded.
+Faults in layout, area or params values are reported synchronously and the request is disregarded.
 
-AmpronLED NextGen software saves the last control message for every id and visualizes them with timestamp at:
+AmpronLED NextGen software saves the last control message for every id and visualizes them with the timestamp at:
 
 `http://ipaddress:port/info`
 
@@ -147,7 +147,7 @@ AmpronLED NextGen software current network configuration is visible at:
 NOTE: this feature is not supported for Box MediaPlayers
 
 ## Addressing 
-There can be 1 SLDS unit operated by one AmpronLED NextGen instance, however multiple id-s can be present in `config.json`:
+There can be 1 SLDS unit operated by one AmpronLED NextGen instance, however, multiple id-s can be present in `config.json`:
 
 MLDS unit identifier -> variable nameX is “id”, value is string max 255 chars
 
@@ -164,24 +164,24 @@ See <a href='https://en.wikipedia.org/wiki/Percent-encoding' target="_blank">Wik
 The main configuration is set in a `config.json` file. Other configuration items are defined in various files and are linked to the main file according to specific needs using referencing.
 
 ## Uploading configuration
-OPTION 1: SSH
-(a)Log in over SSH with your credentials into the SLDS and modify configuration file directly.
-(b)Save configurations file
-(c) give command: 
+**OPTION 1: SSS**
+- Log in over SSH with your credentials into the SLDS and modify the configuration file directly.  
+- Save configurations file. 
+- give the command: 
 
 `http://ipaddress:port/reload_config`
 
-OPTION 2: HTTP GET
-(a) Download current configuration file from: `http://ipaddress:port/load_config` , edit it and save. 
-(b) After changes to configuration, configuration files must be zipped and made available to be reached at desired URL.  
+**OPTION 2: HTTP GET**
+- Download the current configuration file from: `http://ipaddress:port/load_config`, edit it and save. 
+- After changes to the configuration, configuration files must be zipped and made available to be reached at desired URL.  
   
-To load configuration files to SLDS, relevant HTTP GET command must be given:
+To load configuration files to SLDS, a relevant HTTP GET command must be given:
 
 `http://ipaddress:port/load_config?url=http://URL/conf.zip`
 
 ## Activation of new configuration
 
-Configuration is checked every 3000 seconds and activated automatically, to force check earlier use HTTP GET command:
+Configuration is checked every 3000 seconds and activated automatically, to force check earlier use the HTTP GET command:
 
 `http://ipaddress:port/reload_config`
 
@@ -192,7 +192,7 @@ After configuration change, check the status at:
 If errors are detected in configuration files, they are disregarded and relevant information is shown on the above link.
 
 <aside class="notice">
-Please note that not all mistakes for your desired solution are considered errors while verifying  configuration file. For example, too big or small selected fontsize for the defined area is not a mistake for the software, but it may  be unreadable on the screen - test and confirm your configuration visually.
+Please note that not all mistakes for your desired solution are considered errors while verifying configuration file. For example, too big or small selected font size for the defined area is not a mistake for the software, but it may be unreadable on the screen - test and confirm your configuration visually.
 </aside>
 
 
@@ -213,7 +213,7 @@ define in `config.json`:
     
 `"sensorBrightness": true,`
 
-It is possible to create custom brightness schedule, please contact Ampron for more details.
+It is possible to create a custom brightness schedule, please contact Ampron for more details.
 
 ## Changing Network configuration 
 
