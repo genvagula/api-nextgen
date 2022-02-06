@@ -54,6 +54,12 @@ git push
 ./deploy.sh
 ```
 
+5. Update domain settings
+
+[api-nextgen GitHub Pages settings](https://github.com/genvagula/api-nextgen/settings/pages) 
+
+
+
 **If all is good, then delete api-nextgen folder**
 
 # Links
