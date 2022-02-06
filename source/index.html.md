@@ -455,7 +455,7 @@ Pollers are specific tasks to retreive commands from external location after def
 `“interval“`	-> time interval in seconds between polling data from source  
 
 
-```
+```json
 		{
 		"id": "GATE_OUT2",
 		"layout": "vehicle",
@@ -465,14 +465,14 @@ Pollers are specific tasks to retreive commands from external location after def
 Polled source file content must follow the GET command structure:
 
 ## Custom Poller Mappers
-There are custom poller mappers available for certain APIs and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.
+There are custom poller mappers available for certain API-s and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.
 
 ## Displays Group
  
 ```json
 "displays":
 ```
-`displays` Displays subgroup. Fixed value.
+`displays` - Displays subgroup. Fixed value.
 
 ## Display ID
  
@@ -647,15 +647,15 @@ Define the following values in `config.json` file:
 ### Static Text Variables
 
 ```json
-		   "align": "center",
-		   "font": "font2.ttf",
-           "fontSize": "24",
-           "fontColor": "255 255 255",
-		   "ttl": "300",
-		   "defaultValue": "This is default text",
-           "params": {
-                        "TEXTID": "text"
-                     }
+"align": "center",
+"font": "font2.ttf",
+"fontSize": "24",
+"fontColor": "255 255 255",
+"ttl": "300",
+"defaultValue": "This is default text",
+"params": {
+           "TEXTID": "text"
+          }
 ```
 
 If the area type `static` was chosen then define section `static` and add following variables:
