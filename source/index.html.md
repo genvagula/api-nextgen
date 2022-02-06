@@ -1,3 +1,4 @@
+
 ---
 title: AmpronLED NextGen API
 
@@ -456,13 +457,13 @@ Pollers are specific tasks to retreive commands from external location after def
 
 
 Polled source file content must follow the GET command structure:
-
+```json
 		{
 		"id": "GATE_OUT2",
 		"layout": "vehicle",
 		"numberplate": "123ABC"
 		}
-
+```
 
 <aside class="notice">
 There are custom pollerMappers available for certain APIs and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.
@@ -868,3 +869,4 @@ It is possible to check screenshot of current view on the screen(this will curre
 
 Logging should be implemented by TPCM via checking the page at:  
 `http://ipaddress:port/info` or HTTP POST feature of the same page.
+
