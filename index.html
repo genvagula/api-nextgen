@@ -772,18 +772,18 @@ Network parameters management is not currently supported over API for Box MediaP
 <p><code>“url“</code>         -&gt; location of the data source, recommended to use IP</p>
 
 <p><code>“interval“</code>    -&gt; time interval in seconds between polling data from source  </p>
-<pre class="highlight plaintext"><code>        {
-        "id": "GATE_OUT2",
-        "layout": "vehicle",
-        "numberplate": "123ABC"
-        }
-</code></pre>
+<pre class="highlight json tab-json"><code><span class="w">        </span><span class="p">{</span><span class="w">
+        </span><span class="s2">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GATE_OUT2"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"layout"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vehicle"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"numberplate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"123ABC"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+</span></code></pre>
 <p>Polled source file content must follow the GET command structure:</p>
 <h2 id='custom-poller-mappers'>Custom Poller Mappers</h2>
-<p>There are custom poller mappers available for certain APIs and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.</p>
+<p>There are custom poller mappers available for certain API-s and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.</p>
 <h2 id='displays-group'>Displays Group</h2><pre class="highlight json tab-json"><code><span class="s2">"displays"</span><span class="p">:</span><span class="w">
 </span></code></pre>
-<p><code>displays</code> Displays subgroup. Fixed value.</p>
+<p><code>displays</code> - Displays subgroup. Fixed value.</p>
 <h2 id='display-id'>Display ID</h2><pre class="highlight json tab-json"><code><span class="s2">"DISPLAYID"</span><span class="w">
 </span></code></pre>
 <p>For adding new display define following value in <code>config.json</code> file:</p>
@@ -891,15 +891,15 @@ Should physically fit into display area and not overlap with other areas.
 <p>Define the following values in <code>config.json</code> file:</p>
 
 <p><code>type</code>           -&gt; Possible values - <code>static</code>, <code>text</code>, <code>dynamic</code>, <code>web</code>, <code>audio</code>, <code>video</code>, <code>date</code> or <code>image</code></p>
-<h3 id='static-text-variables'>Static Text Variables</h3><pre class="highlight json tab-json"><code><span class="w">           </span><span class="s2">"align"</span><span class="p">:</span><span class="w"> </span><span class="s2">"center"</span><span class="p">,</span><span class="w">
-           </span><span class="s2">"font"</span><span class="p">:</span><span class="w"> </span><span class="s2">"font2.ttf"</span><span class="p">,</span><span class="w">
-           </span><span class="s2">"fontSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24"</span><span class="p">,</span><span class="w">
-           </span><span class="s2">"fontColor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"255 255 255"</span><span class="p">,</span><span class="w">
-           </span><span class="s2">"ttl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"300"</span><span class="p">,</span><span class="w">
-           </span><span class="s2">"defaultValue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"This is default text"</span><span class="p">,</span><span class="w">
-           </span><span class="s2">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-                        </span><span class="s2">"TEXTID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="w">
-                     </span><span class="p">}</span><span class="w">
+<h3 id='static-text-variables'>Static Text Variables</h3><pre class="highlight json tab-json"><code><span class="s2">"align"</span><span class="p">:</span><span class="w"> </span><span class="s2">"center"</span><span class="p">,</span><span class="w">
+</span><span class="s2">"font"</span><span class="p">:</span><span class="w"> </span><span class="s2">"font2.ttf"</span><span class="p">,</span><span class="w">
+</span><span class="s2">"fontSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24"</span><span class="p">,</span><span class="w">
+</span><span class="s2">"fontColor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"255 255 255"</span><span class="p">,</span><span class="w">
+</span><span class="s2">"ttl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"300"</span><span class="p">,</span><span class="w">
+</span><span class="s2">"defaultValue"</span><span class="p">:</span><span class="w"> </span><span class="s2">"This is default text"</span><span class="p">,</span><span class="w">
+</span><span class="s2">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+           </span><span class="s2">"TEXTID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"text"</span><span class="w">
+          </span><span class="p">}</span><span class="w">
 </span></code></pre>
 <p>If the area type <code>static</code> was chosen then define section <code>static</code> and add following variables:</p>
 
