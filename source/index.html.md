@@ -1,4 +1,3 @@
-
 ---
 title: AmpronLED NextGen API
 
@@ -453,24 +452,20 @@ Pollers are specific tasks to retreive commands from external location after def
 
 `“url“`			-> location of the data source, recommended to use IP
 
-`“interval“`	-> time interval in seconds between polling data from source 
+`“interval“`	-> time interval in seconds between polling data from source  
 
 
-Polled source file content must follow the GET command structure:
-
-```json
+```
 		{
 		"id": "GATE_OUT2",
 		"layout": "vehicle",
 		"numberplate": "123ABC"
 		}
 ```
+Polled source file content must follow the GET command structure:
 
-<aside class="notice">
-There are custom pollerMappers available for certain APIs and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.
-</aside>
-
-
+## Custom Poller Mappers
+There are custom poller mappers available for certain APIs and databases. It is also possible to create your own mapper, please contact Your Ampron sales representative for further instructions.
 
 ## Displays Group
  
