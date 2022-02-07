@@ -508,7 +508,7 @@ See <a href='https://en.wikipedia.org/wiki/Percent-encoding' target="_blank">Wik
 <h1 id='configuration'>Configuration</h1><h2 id='main'>Main</h2>
 <p>The main configuration is set in a <code>config.json</code> file. Other configuration items are defined in various files and are linked to the main file according to specific needs using referencing.</p>
 <h2 id='uploading-configuration'>Uploading configuration</h2>
-<p><strong>OPTION 1: SSS</strong>
+<p><strong>OPTION 1: SSH</strong>
 - Log in over SSH with your credentials into the SLDS and modify the configuration file directly.<br>
 - Save configurations file. 
 - give the command: </p>
@@ -718,7 +718,7 @@ Network parameters management is not currently supported over API for Box MediaP
 <li>Display IP and port</li>
 <li>Display meta name</li>
 <li>Display controller type</li>
-<li>InfoscreenTtl</li>
+<li>Infoscreen TTL</li>
 <li>Brightness sensor</li>
 <li>Brightness poller</li>
 <li>Display height</li>
@@ -727,7 +727,7 @@ Network parameters management is not currently supported over API for Box MediaP
 <li>Display layout</li>
 <li>Display areas</li>
 <li>Content-type</li>
-<li>Ttl</li>
+<li>TTL</li>
 <li>defaultValue</li>
 <li>Text-based content alignment</li>
 <li>Text-based content font size</li>
@@ -746,16 +746,16 @@ Network parameters management is not currently supported over API for Box MediaP
 
 <p><code>port</code>        -&gt; Numerical value within the range of from 1025 up to 65535</p>
 <h2 id='crons'>Crons</h2><pre class="highlight json tab-json"><code><span class="w">
-</span><span class="s2">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sendInfo"</span><span class="p">,</span><span class="w">
-</span><span class="s2">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://yoursite"</span><span class="p">,</span><span class="w">
-</span><span class="s2">"cron"</span><span class="p">:</span><span class="w"> </span><span class="s2">"30 * * * * *"</span><span class="w">
+</span><span class="s2">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sendInfo"</span><span class="p">,</span><span class="w"> 
+</span><span class="s2">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://yoursite"</span><span class="p">,</span><span class="w"> 
+</span><span class="s2">"cron"</span><span class="p">:</span><span class="w"> </span><span class="s2">"30 * * * * *"</span><span class="w"> 
 
 </span></code></pre>
 <p>Crons are scheduled tasks to be completed. </p>
 
-<p><code>“type“</code>        -&gt; there are 4 types:
-                    <code>“sendInfo“</code> - makes HTTP POST to defined URL/conf
-                    <code>“data“</code> - strictly for localhost crons
+<p><code>“type“</code>        -&gt; there are 4 types: 
+                    <code>“sendInfo“</code> - makes HTTP POST to defined URL/conf 
+                    <code>“data“</code> - strictly for localhost crons 
                     <code>“loadLastRequest“</code> - repeats last received request
                     <code>“url“</code> - visits defined URL in the background</p>
 
@@ -903,7 +903,7 @@ Should physically fit into display area and not overlap with other areas.
 </span></code></pre>
 <p>If the area type <code>static</code> was chosen then define section <code>static</code> and add following variables:</p>
 
-<p><code>align</code> -&gt; text alignment. Possible values <code>center</code>, <code>right</code> or <code>left</code> 
+<p><code>align</code> -&gt; text alignment. Possible values <code>center</code>, <code>right</code> or <code>left</code><br>
 <code>font</code> -&gt; define font file name, font file in .ttf format must be available in /fonts folder<br>
 <code>fontSize</code> -&gt; font size in pixels, recommended to be smaller than area height<br>
 <code>fontColor</code> -&gt; font color in RGB<br>
@@ -941,7 +941,7 @@ Should physically fit into display area and not overlap with other areas.
 </span></code></pre>
 <p>If the area type chosen was <code>text</code> then define following variables:</p>
 
-<p><code>align</code>     -&gt; text alignment. Possible values <code>center</code>, <code>right</code> or <code>left</code>. Valid only when text fits into area.
+<p><code>align</code>     -&gt; text alignment. Possible values <code>center</code>, <code>right</code> or <code>left</code>. Valid only when text fits into area.<br>
 <code>font</code> -&gt; define font file name, font file in .ttf format must be available in /fonts folder<br>
 <code>fontSize</code>  -&gt; font size in pixels, recommended to be smaller than area height<br>
 <code>fontColor</code> -&gt; font color in RGB<br>
@@ -1148,7 +1148,7 @@ Should physically fit into display area and not overlap with other areas.
 </tr>
 </tbody></table>
 <h3 id='audio-parameters'>Audio Parameters</h3><pre class="highlight json tab-json"><code><span class="s2">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-            </span><span class="s2">"VIDEOID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"filename1.mp3"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"AUDIOID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"filename1.mp3"</span><span class="p">,</span><span class="w">
           </span><span class="p">}</span><span class="w">
 </span></code></pre>
 <p>If the chosen area type was <code>audio</code> then define following variables:</p>
