@@ -164,7 +164,7 @@ See <a href='https://en.wikipedia.org/wiki/Percent-encoding' target="_blank">Wik
 The main configuration is set in a `config.json` file. Other configuration items are defined in various files and are linked to the main file according to specific needs using referencing.
 
 ## Uploading configuration
-**OPTION 1: SSS**
+**OPTION 1: SSH**
 - Log in over SSH with your credentials into the SLDS and modify the configuration file directly.  
 - Save configurations file. 
 - give the command: 
@@ -384,7 +384,7 @@ to check status:
 - Display IP and port
 - Display meta name
 - Display controller type
-- InfoscreenTtl
+- Infoscreen TTL
 - Brightness sensor
 - Brightness poller
 - Display height
@@ -393,7 +393,7 @@ to check status:
 - Display layout
 - Display areas
 - Content-type
-- Ttl
+- TTL
 - defaultValue
 - Text-based content alignment
 - Text-based content font size
@@ -421,17 +421,17 @@ Define the following value in `config.json` file:
 
 ```json
 
-"type": "sendInfo",
-"value": "https://yoursite",
-"cron": "30 * * * * *"
+"type": "sendInfo", 
+"value": "https://yoursite", 
+"cron": "30 * * * * *" 
 
 ```
 
 Crons are scheduled tasks to be completed. 
 
-`“type“`		-> there are 4 types:
-					`“sendInfo“` - makes HTTP POST to defined URL/conf
-					`“data“` - strictly for localhost crons
+`“type“`		-> there are 4 types: 
+					`“sendInfo“` - makes HTTP POST to defined URL/conf 
+					`“data“` - strictly for localhost crons 
 					`“loadLastRequest“` - repeats last received request
 					`“url“` - visits defined URL in the background
 
@@ -661,7 +661,7 @@ Define the following values in `config.json` file:
 
 If the area type `static` was chosen then define section `static` and add following variables:
   
-`align` -> text alignment. Possible values `center`, `right` or `left` 
+`align` -> text alignment. Possible values `center`, `right` or `left`  
 `font` -> define font file name, font file in .ttf format must be available in /fonts folder  
 `fontSize` -> font size in pixels, recommended to be smaller than area height  
 `fontColor` -> font color in RGB  
@@ -705,7 +705,7 @@ whereas 127 is alpha channel value 0...127
 
 If the area type chosen was `text` then define following variables:
 
-`align`     -> text alignment. Possible values `center`, `right` or `left`. Valid only when text fits into area.
+`align`     -> text alignment. Possible values `center`, `right` or `left`. Valid only when text fits into area.  
 `font` -> define font file name, font file in .ttf format must be available in /fonts folder  
 `fontSize`  -> font size in pixels, recommended to be smaller than area height  
 `fontColor` -> font color in RGB  
@@ -815,7 +815,7 @@ If the area type chosen was `date` then define following variables:
 
 ```json
 "params": {
-            "VIDEOID": "filename1.mp3",
+            "AUDIOID": "filename1.mp3",
           }
 ```
 
