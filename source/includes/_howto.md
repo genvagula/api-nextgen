@@ -33,6 +33,8 @@ VALUE can be from 1 to 100
 
 ### 4. Brightness polling from remote source
 
+(Supported from AmpronLED NextGen v.1.5.2) 
+
 Define:
 
 "sensorBrightness": "false",

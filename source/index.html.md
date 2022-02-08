@@ -214,6 +214,7 @@ define in `config.json`:
 `"sensorBrightness": true,`
 
 It is possible to create a custom brightness schedule, please contact Ampron for more details.
+Please see following link for more information about brightness management: https://api2.ampron.eu/#how-to-features
 
 ## Changing Network configuration 
 
@@ -552,9 +553,9 @@ Define the following value in `config.json` file:
 `sensorBrightness`          -> `“true“` - if your solution has integrated brightness 								sensor or you would like to manage brightness manually
 							   `“false“` - to use internal or custom scheduler  for brightness poller
 `brightnessUrl`				-> url of the brightness source file, shall be text file	
-							   containing value 0 ... 100
+							   containing value 0 ... 100 (Supported from AmpronLED NextGen v.1.5.2) 
 
-
+Please see following link for more information about brightness management: https://api2.ampron.eu/#how-to-features
 
 ## Display Size
 
