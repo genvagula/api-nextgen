@@ -553,7 +553,8 @@ NOTE! Disable internal brightness scheduler to avoid it from overriding the manu
 
 <p><code>&quot;sensorBrightness&quot;: true,</code></p>
 
-<p>It is possible to create a custom brightness schedule, please contact Ampron for more details.</p>
+<p>It is possible to create a custom brightness schedule, please contact Ampron for more details.
+Please see following link for more information about brightness management: https://api2.ampron.eu/#how-to-features</p>
 <h2 id='changing-network-configuration'>Changing Network configuration</h2>
 <aside class="notice">
 Network parameters management is not currently supported over API for Box MediaPlayers. Box MediaPlayers network parameters shall be managed with remote control over system  GUI.
@@ -829,7 +830,9 @@ Brightness management is not supported by Box MediaPlayers. Brightness shall be 
 <p><code>sensorBrightness</code>          -&gt; <code>“true“</code> - if your solution has integrated brightness                                sensor or you would like to manage brightness manually
                                <code>“false“</code> - to use internal or custom scheduler  for brightness poller
 <code>brightnessUrl</code>             -&gt; url of the brightness source file, shall be text file<br>
-                               containing value 0 ... 100</p>
+                               containing value 0 ... 100 (Supported from AmpronLED NextGen v.1.5.2) </p>
+
+<p>Please see following link for more information about brightness management: https://api2.ampron.eu/#how-to-features</p>
 <h2 id='display-size'>Display Size</h2><pre class="highlight json tab-json"><code><span class="s2">"displayHeight"</span><span class="p">:</span><span class="w">    </span><span class="s2">"160"</span><span class="p">,</span><span class="w">
 </span><span class="s2">"displayWidth"</span><span class="p">:</span><span class="w">     </span><span class="s2">"96"</span><span class="p">,</span><span class="w">
 </span></code></pre>
@@ -1214,6 +1217,8 @@ To use this feature, it is needed to add a specific <code>brightness-schedule.js
 
 <p>VALUE can be from 1 to 100</p>
 <h3 id='4-brightness-polling-from-remote-source'>4. Brightness polling from remote source</h3>
+<p>(Supported from AmpronLED NextGen v.1.5.2) </p>
+
 <p>Define:</p>
 
 <p>&quot;sensorBrightness&quot;: &quot;false&quot;,
