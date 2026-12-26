@@ -627,7 +627,7 @@ Network parameters management is not currently supported over API for Box MediaP
                         </span><span class="s2">"textFromStart"</span><span class="p">:</span><span class="s2">"true"</span><span class="p">,</span><span class="w">
                         </span><span class="s2">"textLiveUpdate"</span><span class="p">:</span><span class="s2">"false"</span><span class="p">,</span><span class="w">
                         </span><span class="s2">"headToTail"</span><span class="p">:</span><span class="s2">"5"</span><span class="p">,</span><span class="w">
-                        </span><span class="s2">"scrollSpeed"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+                        </span><span class="s2">"scrollSpeed"</span><span class="p">:</span><span class="w"> </span><span class="s2">"14"</span><span class="p">,</span><span class="w">
                         </span><span class="s2">"font"</span><span class="p">:</span><span class="w"> </span><span class="s2">"font1.ttf"</span><span class="p">,</span><span class="w">
                         </span><span class="s2">"align"</span><span class="p">:</span><span class="w"> </span><span class="s2">"center"</span><span class="p">,</span><span class="w">
                         </span><span class="s2">"fontSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24"</span><span class="p">,</span><span class="w">
@@ -938,7 +938,7 @@ Should physically fit into display area and not overlap with other areas.
 </span><span class="s2">"textFromStart"</span><span class="p">:</span><span class="s2">"true"</span><span class="p">,</span><span class="w">
 </span><span class="s2">"textLiveUpdate"</span><span class="p">:</span><span class="s2">"false"</span><span class="p">,</span><span class="w">
 </span><span class="s2">"headToTail"</span><span class="p">:</span><span class="s2">"5"</span><span class="p">,</span><span class="w">
-</span><span class="s2">"scrollSpeed"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">
+</span><span class="s2">"scrollSpeed"</span><span class="p">:</span><span class="w"> </span><span class="s2">"14"</span><span class="p">,</span><span class="w">
 </span><span class="s2">"font"</span><span class="p">:</span><span class="w"> </span><span class="s2">"font1.ttf"</span><span class="p">,</span><span class="w">
 
 </span></code></pre>
@@ -951,7 +951,7 @@ Should physically fit into display area and not overlap with other areas.
 <code>textFromStart</code> -&gt; start scrolling text from beginning on update<br>
 <code>textLiveUpdate</code> -&gt; update text on the fly<br>
 <code>headToTail</code> -&gt; add spaces between scrolling text end and start<br>
-<code>scrollSpeed</code> -&gt; manage scrolling speed, values 0 to 8, default 4<br>
+<code>scrollSpeed</code> -&gt; scrolling speed in pixels per second, a higher number is faster, default 14<br>
 <code>font</code> -&gt; assign specific font to the area, relevant .ttf file must be located in <code>fonts/filename</code>, relative to <code>ampronled</code>  </p>
 
 <p>For <code>text</code> and <code>static</code> areas it is possible to define font color also with the GET request: </p>
@@ -1254,9 +1254,9 @@ After changes to the configuration, the configuration must be reloaded for chang
 <h2 id='set-and-change-scroll-speed'>Set and change scroll-speed</h2>
 <p>Define parameter:</p>
 
-<p><code>&quot;scrollSpeed&quot;: &quot;VALUE&quot;,</code> VALUE - 0...8, 0-fastest and 8-slowest</p>
+<p><code>&quot;scrollSpeed&quot;: &quot;VALUE&quot;,</code> VALUE - pixels per second, a higher number is faster</p>
 
-<p>if the parameter is not defined then default scroll speed is 4</p>
+<p>if the parameter is not defined then default scroll speed is 14</p>
 <h2 id='set-text-background-colour'>Set text background colour</h2>
 <p>It is possible to define the background colour of <code>&quot;text&quot;</code> and <code>&quot;static&quot;</code> areas text.</p>
 
