@@ -70,9 +70,9 @@ where 0_255_255 is the colour of the text in RGB
 
 Define parameter:
 
-`"scrollSpeed": "VALUE",` VALUE - 0...8, 0-fastest and 8-slowest
+`"scrollSpeed": "VALUE",` VALUE - pixels per second, a higher number is faster
 
-if the parameter is not defined then default scroll speed is 4
+if the parameter is not defined then default scroll speed is 14
 
 ## Set text background colour
 

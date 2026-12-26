@@ -294,7 +294,7 @@ to check status:
 						"textFromStart":"true",
 						"textLiveUpdate":"false",
 						"headToTail":"5",
-						"scrollSpeed": "4",
+						"scrollSpeed": "14",
 						"font": "font1.ttf",
 						"align": "center",
                         "fontSize": "24",
@@ -699,7 +699,7 @@ whereas 127 is alpha channel value 0...127
 "textFromStart":"true",
 "textLiveUpdate":"false",
 "headToTail":"5",
-"scrollSpeed": "4",
+"scrollSpeed": "14",
 "font": "font1.ttf",
 
 ```
@@ -713,7 +713,7 @@ If the area type chosen was `text` then define following variables:
 `textFromStart` -> start scrolling text from beginning on update  
 `textLiveUpdate` -> update text on the fly  
 `headToTail` -> add spaces between scrolling text end and start  
-`scrollSpeed` -> manage scrolling speed, values 0 to 8, default 4  
+`scrollSpeed` -> scrolling speed in pixels per second, a higher number is faster, default 14  
 `font` -> assign specific font to the area, relevant .ttf file must be located in `fonts/filename`, relative to `ampronled`  
 
 For `text` and `static` areas it is possible to define font color also with the GET request: 
