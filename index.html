@@ -893,7 +893,7 @@ Should physically fit into display area and not overlap with other areas.
 </span></code></pre>
 <p>Define the following values in <code>config.json</code> file:</p>
 
-<p><code>type</code>           -&gt; Possible values - <code>static</code>, <code>text</code>, <code>dynamic</code>, <code>web</code>, <code>audio</code>, <code>video</code>, <code>date</code> or <code>image</code></p>
+<p><code>type</code>           -&gt; Possible values - <code>static</code>, <code>text</code>, <code>dynamic</code>, <code>web</code>, <code>audio</code>, <code>video</code>, <code>date</code>, <code>image</code> or <code>counter</code></p>
 <h3 id='static-text-variables'>Static Text Variables</h3><pre class="highlight json tab-json"><code><span class="s2">"align"</span><span class="p">:</span><span class="w"> </span><span class="s2">"center"</span><span class="p">,</span><span class="w">
 </span><span class="s2">"font"</span><span class="p">:</span><span class="w"> </span><span class="s2">"font2.ttf"</span><span class="p">,</span><span class="w">
 </span><span class="s2">"fontSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"24"</span><span class="p">,</span><span class="w">
@@ -1180,6 +1180,18 @@ Dont forget about GDPR messages and checking after site upgrades.
 <p><code>xy</code>       -&gt; 0,0 coordinates displacement on source URL in pixels, default is 0,0 
 <code>URLID</code>    -&gt; String type unique value, up to 255 characters
 <code>https://someurl2</code>    -&gt; Standard URL-s</p>
+<h3 id='counter-area-type-counter'>Counter area (<code>"type": "counter"</code>)</h3>
+<p>The display keeps a number and changes it on request.</p>
+
+<ul>
+<li><code>SPACES=-1</code> subtracts 1. <code>SPACES=%2B1</code> adds 1. Write the plus sign as <code>%2B</code>: a plain <code>+</code> is read as a space, and the number is then set to 1.</li>
+<li><code>SPACES=42</code> sets the number to 42.</li>
+<li><code>SPACES=initialValue</code> sets it to the <code>initialValue</code> in the configuration.</li>
+</ul>
+
+<p>The number is kept when the display restarts. It can go below zero. The display can&#39;t know about a missed or repeated signal, so set the correct number regularly, for example once a night.</p>
+
+<p>Available from software version 1.6.3.</p>
 <h2 id='monitoring-and-bite'>Monitoring and BITE</h2>
 <p>Status information of configuration, resolution, server, system time and last commands of SLDS can be checked <code>http://ipaddress:port/info</code> and <code>http://ipaddress:port/status</code></p>
 
