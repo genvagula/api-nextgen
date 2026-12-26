@@ -644,7 +644,7 @@ Should physically fit into display area and not overlap with other areas.
 
 Define the following values in `config.json` file:
 
-`type`           -> Possible values - `static`, `text`, `dynamic`, `web`, `audio`, `video`, `date` or `image`
+`type`           -> Possible values - `static`, `text`, `dynamic`, `web`, `audio`, `video`, `date`, `image` or `counter`
 
 ### Static Text Variables
 
@@ -854,6 +854,18 @@ If the chosen area type was `web` then define following variables:
 
 
 
+
+### Counter area (`"type": "counter"`)
+
+The display keeps a number and changes it on request.
+
+- `SPACES=-1` subtracts 1. `SPACES=%2B1` adds 1. Write the plus sign as `%2B`: a plain `+` is read as a space, and the number is then set to 1.
+- `SPACES=42` sets the number to 42.
+- `SPACES=initialValue` sets it to the `initialValue` in the configuration.
+
+The number is kept when the display restarts. It can go below zero. The display can't know about a missed or repeated signal, so set the correct number regularly, for example once a night.
+
+Available from software version 1.6.3.
 
 ## Monitoring and BITE
 
