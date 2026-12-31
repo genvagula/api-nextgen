@@ -226,7 +226,7 @@ To change network configuration and enable/disable DHCP use commands (NB! rememb
 
 `http://OLDipaddress:port/setethernetconfig?dhcp=false&ip=NEWipaddress&netmask=NEWnetmaskip&gateway=NEWgatewayip&dns=NEWdnsip` 
 
-to check status:
+The display may not reply to this command. Switch it off and on, then check the new settings at:
 
 `http://NEWipaddress:port/getethernetconfig`
 
@@ -235,7 +235,7 @@ to check status:
 
 ```json
 {
-    "port": "9199",
+    "port": "<port>",
 	"crons": 
 		[
 			{
